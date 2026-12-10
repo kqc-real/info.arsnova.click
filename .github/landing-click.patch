@@ -1,0 +1,273 @@
+diff --git a/apps/landing/scripts/check-i18n.mjs b/apps/landing/scripts/check-i18n.mjs
+index d0ae9be..84b463b 100644
+--- a/apps/landing/scripts/check-i18n.mjs
++++ b/apps/landing/scripts/check-i18n.mjs
+@@ -23,6 +23,7 @@ const appUrl = resolveInstanceOrigin(
+   process.env.PUBLIC_APP_URL_V3 || process.env.PUBLIC_FRONTEND_URL,
+ );
+ const instanceName = resolveInstanceName(appUrl);
++const legalSiteUrl = new URL(process.env.PUBLIC_LEGAL_SITE_URL || 'https://info.arsnova.eu').origin;
+ const locales = ['de', 'en', 'fr', 'it', 'es'];
+ const legacyAliases = [
+   'schaetzfrage',
+@@ -491,11 +492,11 @@ function checkLocalizedLegalPages() {
+       }
+       const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+       const referenceUrl = description?.match(/https:\/\/[^\s]+/)?.[0].replace(/[.:]$/, '');
+-      if (referenceUrl !== 'https://info.arsnova.eu') {
++      if (referenceUrl !== legalSiteUrl) {
+         fail(`/${locale}/${slug}/ must identify the reference information site in its description`);
+       }
+       for (const required of [
+-        'https://info.arsnova.eu',
++        legalSiteUrl,
+         appUrl,
+         'mailto:mail@arsnova.eu',
+         'Juri-Gagarin-Ring 152',
+diff --git a/apps/landing/src/config/github.ts b/apps/landing/src/config/github.ts
+index ff1073f..038cffd 100644
+--- a/apps/landing/src/config/github.ts
++++ b/apps/landing/src/config/github.ts
+@@ -23,6 +23,9 @@ export const APP_URL_V3 = resolveInstanceOrigin(
+     process.env.PUBLIC_FRONTEND_URL,
+ );
+ export const APP_INSTANCE_NAME = resolveInstanceName(APP_URL_V3);
++export const SERVER_LLM_ENABLED =
++  (import.meta.env?.PUBLIC_LANDING_SERVER_LLM_ENABLED ??
++    process.env.PUBLIC_LANDING_SERVER_LLM_ENABLED) !== 'false';
+ 
+ /** Locale-prefixed app home, e.g. https://arsnova.eu/de/ */
+ export function appHomeUrl(locale: string): string {
+diff --git a/apps/landing/src/config/legal.ts b/apps/landing/src/config/legal.ts
+index 66abd09..7fe02a9 100644
+--- a/apps/landing/src/config/legal.ts
++++ b/apps/landing/src/config/legal.ts
+@@ -52,7 +52,7 @@ export const legal = {
+ export const site = {
+   name: APP_INSTANCE_NAME,
+   // The provider and GitHub Pages details above apply to this information site.
+-  landingUrl: 'https://info.arsnova.eu',
++  landingUrl: new URL(import.meta.env.PUBLIC_LEGAL_SITE_URL || 'https://info.arsnova.eu').origin,
+   appUrl: APP_URL_V3,
+   landingLabel: 'Landing- und Informationsseite',
+   appLabel: 'Live-Anwendung für Quiz, Abstimmungen und Q&A',
+diff --git a/apps/landing/src/i18n/de.ts b/apps/landing/src/i18n/de.ts
+index a9b6ff5..76b2324 100644
+--- a/apps/landing/src/i18n/de.ts
++++ b/apps/landing/src/i18n/de.ts
+@@ -1,4 +1,4 @@
+-import { APP_INSTANCE_NAME } from '../config/github.ts';
++import { APP_INSTANCE_NAME, SERVER_LLM_ENABLED } from '../config/github.ts';
+ import type { Messages } from './types';
+ 
+ const de: Messages = {
+@@ -70,7 +70,9 @@ const de: Messages = {
+       },
+       {
+         title: 'Open Source & selbst betreibbar',
+-        text: 'KI-Textanalyse ohne externen KI-Dienst',
++        text: SERVER_LLM_ENABLED
++          ? 'KI-Textanalyse ohne externen KI-Dienst'
++          : 'Textanalyse ohne serverseitiges LLM',
+       },
+     ],
+   },
+@@ -157,7 +159,9 @@ const de: Messages = {
+       },
+       {
+         label: 'Themen',
+-        text: 'Ähnliche Beiträge werden nach ihrer Bedeutung gruppiert. Die lokale KI kann den Gruppen kurze Themennamen geben.',
++        text: SERVER_LLM_ENABLED
++          ? 'Ähnliche Beiträge werden nach ihrer Bedeutung gruppiert. Die lokale KI kann den Gruppen kurze Themennamen geben.'
++          : 'Ähnliche Beiträge werden nach ihrer Bedeutung gruppiert. Die Themennamen stammen aus den Originalbeiträgen.',
+       },
+       {
+         label: 'Belege und Gewichtung',
+@@ -659,8 +663,9 @@ const de: Messages = {
+       },
+       {
+         question: 'Wie arbeitet die KI bei der Textanalyse?',
+-        answer:
+-          'Verfahren zur Wortarterkennung, Themenbildung und Benennung wirken zusammen. Die Themenansicht erklärt, wie Gruppen und Namen entstehen, und zeigt Unsicherheiten der Gruppierung. Sind keine Themen verfügbar, bleiben Wörter und Wortgruppen nutzbar. Die Textanalyse ist für eigene Server ausgelegt; die fachliche Einordnung und Entscheidung liegen bei dir.',
++        answer: SERVER_LLM_ENABLED
++          ? 'Verfahren zur Wortarterkennung, Themenbildung und Benennung wirken zusammen. Die Themenansicht erklärt, wie Gruppen und Namen entstehen, und zeigt Unsicherheiten der Gruppierung. Sind keine Themen verfügbar, bleiben Wörter und Wortgruppen nutzbar. Die Textanalyse ist für eigene Server ausgelegt; die fachliche Einordnung und Entscheidung liegen bei dir.'
++          : 'Wortarterkennung und semantische Gruppierung helfen dir, gemeinsame Themen zu erkennen. Die Themennamen stammen aus den Originalbeiträgen. Serverseitige LLM-Funktionen sind auf dieser Instanz deaktiviert. Wenn Themen ausfallen, bleiben Wörter und Wortgruppen nutzbar.',
+       },
+       {
+         question: 'Was macht der Moderationskompass?',
+diff --git a/apps/landing/src/i18n/en.ts b/apps/landing/src/i18n/en.ts
+index 89fd6e3..62e7b04 100644
+--- a/apps/landing/src/i18n/en.ts
++++ b/apps/landing/src/i18n/en.ts
+@@ -1,4 +1,4 @@
+-import { APP_INSTANCE_NAME } from '../config/github.ts';
++import { APP_INSTANCE_NAME, SERVER_LLM_ENABLED } from '../config/github.ts';
+ import type { Messages } from './types';
+ 
+ const en: Messages = {
+@@ -70,7 +70,9 @@ const en: Messages = {
+       },
+       {
+         title: 'Open source and self-hostable',
+-        text: 'AI text analysis without external AI services',
++        text: SERVER_LLM_ENABLED
++          ? 'AI text analysis without external AI services'
++          : 'Text analysis without a server-side LLM',
+       },
+     ],
+   },
+@@ -157,7 +159,9 @@ const en: Messages = {
+       },
+       {
+         label: 'Topics',
+-        text: 'Contributions are grouped by meaning. Locally operated AI can give groups short topic names.',
++        text: SERVER_LLM_ENABLED
++          ? 'Contributions are grouped by meaning. Locally operated AI can give groups short topic names.'
++          : 'Contributions are grouped by meaning. Topic names are drawn from the original contributions.',
+       },
+       {
+         label: 'Evidence and weighting',
+@@ -655,8 +659,9 @@ const en: Messages = {
+       },
+       {
+         question: 'How does AI analyze text?',
+-        answer:
+-          'Word type recognition, topic grouping and topic naming work together. The topic view explains how groups and names are produced and indicates uncertainty in grouping. If topics are unavailable, words and phrases remain usable. Text analysis is designed for self-hosted servers; you interpret the results and decide what to do.',
++        answer: SERVER_LLM_ENABLED
++          ? 'Word type recognition, topic grouping and topic naming work together. The topic view explains how groups and names are produced and indicates uncertainty in grouping. If topics are unavailable, words and phrases remain usable. Text analysis is designed for self-hosted servers; you interpret the results and decide what to do.'
++          : 'Word type recognition and semantic grouping help you identify shared themes. Topic names are drawn from the original contributions. Server-side LLM features are disabled on this instance. If topics are unavailable, words and phrases remain usable.',
+       },
+       {
+         question: 'What does the moderation compass do?',
+diff --git a/apps/landing/src/i18n/es.ts b/apps/landing/src/i18n/es.ts
+index 8faf5ed..e323a8f 100644
+--- a/apps/landing/src/i18n/es.ts
++++ b/apps/landing/src/i18n/es.ts
+@@ -1,4 +1,4 @@
+-import { APP_INSTANCE_NAME } from '../config/github.ts';
++import { APP_INSTANCE_NAME, SERVER_LLM_ENABLED } from '../config/github.ts';
+ import type { Messages } from './types';
+ 
+ const es: Messages = {
+@@ -70,7 +70,9 @@ const es: Messages = {
+       },
+       {
+         title: 'Código abierto y autoalojable',
+-        text: 'Análisis de textos con IA sin servicios externos',
++        text: SERVER_LLM_ENABLED
++          ? 'Análisis de textos con IA sin servicios externos'
++          : 'Análisis de textos sin LLM en el servidor',
+       },
+     ],
+   },
+@@ -158,7 +160,9 @@ const es: Messages = {
+       },
+       {
+         label: 'Temas',
+-        text: 'Las aportaciones se agrupan por su significado. La IA alojada localmente puede asignar nombres breves a los grupos.',
++        text: SERVER_LLM_ENABLED
++          ? 'Las aportaciones se agrupan por su significado. La IA alojada localmente puede asignar nombres breves a los grupos.'
++          : 'Las aportaciones se agrupan por su significado. Los nombres de los temas se extraen de las aportaciones originales.',
+       },
+       {
+         label: 'Aportaciones y ponderación',
+@@ -663,8 +667,9 @@ const es: Messages = {
+       },
+       {
+         question: '¿Cómo analiza los textos la IA?',
+-        answer:
+-          'La identificación de categorías gramaticales, la agrupación temática y los nombres de los temas se complementan. La vista de temas explica cómo se forman los grupos y sus nombres, e indica la incertidumbre de la agrupación. Si no hay temas disponibles, las palabras y expresiones siguen siendo útiles. El análisis está diseñado para servidores propios; tú interpretas los resultados y decides.',
++        answer: SERVER_LLM_ENABLED
++          ? 'La identificación de categorías gramaticales, la agrupación temática y los nombres de los temas se complementan. La vista de temas explica cómo se forman los grupos y sus nombres, e indica la incertidumbre de la agrupación. Si no hay temas disponibles, las palabras y expresiones siguen siendo útiles. El análisis está diseñado para servidores propios; tú interpretas los resultados y decides.'
++          : 'La identificación de categorías gramaticales y la agrupación semántica te ayudan a detectar temas comunes. Los nombres de los temas se extraen de las aportaciones originales. Las funciones de LLM en el servidor están desactivadas en esta instancia. Si los temas no están disponibles, puedes seguir usando palabras y expresiones.',
+       },
+       {
+         question: '¿Qué hace la brújula de moderación?',
+diff --git a/apps/landing/src/i18n/fr.ts b/apps/landing/src/i18n/fr.ts
+index f7c0c07..4090d57 100644
+--- a/apps/landing/src/i18n/fr.ts
++++ b/apps/landing/src/i18n/fr.ts
+@@ -1,4 +1,4 @@
+-import { APP_INSTANCE_NAME } from '../config/github.ts';
++import { APP_INSTANCE_NAME, SERVER_LLM_ENABLED } from '../config/github.ts';
+ import type { Messages } from './types';
+ 
+ const fr: Messages = {
+@@ -70,7 +70,9 @@ const fr: Messages = {
+       },
+       {
+         title: 'Open source et auto-hébergeable',
+-        text: 'Analyse des textes par l’IA sans service externe',
++        text: SERVER_LLM_ENABLED
++          ? 'Analyse des textes par l’IA sans service externe'
++          : 'Analyse des textes sans LLM côté serveur',
+       },
+     ],
+   },
+@@ -158,7 +160,9 @@ const fr: Messages = {
+       },
+       {
+         label: 'Thèmes',
+-        text: 'Les contributions sont regroupées selon leur sens. L’IA hébergée localement peut donner un nom court à chaque groupe.',
++        text: SERVER_LLM_ENABLED
++          ? 'Les contributions sont regroupées selon leur sens. L’IA hébergée localement peut donner un nom court à chaque groupe.'
++          : 'Les contributions sont regroupées selon leur sens. Les noms des thèmes proviennent des contributions originales.',
+       },
+       {
+         label: 'Sources et pondération',
+@@ -668,8 +672,9 @@ const fr: Messages = {
+       },
+       {
+         question: 'Comment l’IA analyse-t-elle les textes ?',
+-        answer:
+-          'La reconnaissance des catégories de mots, le regroupement thématique et la formulation des noms se complètent. La vue des thèmes explique comment les groupes et noms sont produits et indique les incertitudes du regroupement. Si les thèmes sont indisponibles, les mots et expressions restent utilisables. L’analyse est conçue pour des serveurs auto-hébergés ; l’interprétation et les décisions te reviennent.',
++        answer: SERVER_LLM_ENABLED
++          ? 'La reconnaissance des catégories de mots, le regroupement thématique et la formulation des noms se complètent. La vue des thèmes explique comment les groupes et noms sont produits et indique les incertitudes du regroupement. Si les thèmes sont indisponibles, les mots et expressions restent utilisables. L’analyse est conçue pour des serveurs auto-hébergés ; l’interprétation et les décisions te reviennent.'
++          : 'La reconnaissance des catégories de mots et le regroupement sémantique t’aident à repérer les thèmes communs. Les noms des thèmes proviennent des contributions originales. Les fonctions LLM côté serveur sont désactivées sur cette instance. Si les thèmes sont indisponibles, les mots et expressions restent utilisables.',
+       },
+       {
+         question: 'Que fait la boussole de modération ?',
+diff --git a/apps/landing/src/i18n/it.ts b/apps/landing/src/i18n/it.ts
+index c35f4fc..f29282c 100644
+--- a/apps/landing/src/i18n/it.ts
++++ b/apps/landing/src/i18n/it.ts
+@@ -1,4 +1,4 @@
+-import { APP_INSTANCE_NAME } from '../config/github.ts';
++import { APP_INSTANCE_NAME, SERVER_LLM_ENABLED } from '../config/github.ts';
+ import type { Messages } from './types';
+ 
+ const it: Messages = {
+@@ -70,7 +70,9 @@ const it: Messages = {
+       },
+       {
+         title: 'Open source e installabile sui tuoi server',
+-        text: 'Analisi dei testi con IA senza servizi esterni',
++        text: SERVER_LLM_ENABLED
++          ? 'Analisi dei testi con IA senza servizi esterni'
++          : 'Analisi dei testi senza LLM sul server',
+       },
+     ],
+   },
+@@ -158,7 +160,9 @@ const it: Messages = {
+       },
+       {
+         label: 'Temi',
+-        text: 'I contributi vengono raggruppati per significato. L’IA ospitata localmente può assegnare nomi brevi ai gruppi.',
++        text: SERVER_LLM_ENABLED
++          ? 'I contributi vengono raggruppati per significato. L’IA ospitata localmente può assegnare nomi brevi ai gruppi.'
++          : 'I contributi vengono raggruppati per significato. I nomi dei temi sono ricavati dai contributi originali.',
+       },
+       {
+         label: 'Fonti e ponderazione',
+@@ -661,8 +665,9 @@ const it: Messages = {
+       },
+       {
+         question: 'Come analizza i testi l’IA?',
+-        answer:
+-          'Il riconoscimento delle categorie grammaticali, il raggruppamento tematico e l’assegnazione dei nomi si completano. La vista dei temi spiega come si formano i gruppi e i nomi e segnala le incertezze. Se i temi non sono disponibili, puoi continuare a usare parole ed espressioni. L’analisi è progettata per server propri; interpreti tu i risultati e decidi come procedere.',
++        answer: SERVER_LLM_ENABLED
++          ? 'Il riconoscimento delle categorie grammaticali, il raggruppamento tematico e l’assegnazione dei nomi si completano. La vista dei temi spiega come si formano i gruppi e i nomi e segnala le incertezze. Se i temi non sono disponibili, puoi continuare a usare parole ed espressioni. L’analisi è progettata per server propri; interpreti tu i risultati e decidi come procedere.'
++          : 'Il riconoscimento delle categorie grammaticali e il raggruppamento semantico ti aiutano a individuare i temi comuni. I nomi dei temi sono ricavati dai contributi originali. Le funzioni LLM sul server sono disattivate in questa istanza. Se i temi non sono disponibili, puoi continuare a usare parole ed espressioni.',
+       },
+       {
+         question: 'Cosa fa la bussola di moderazione?',

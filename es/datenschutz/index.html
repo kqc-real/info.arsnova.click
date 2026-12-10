@@ -1,14 +1,298 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <title>info.arsnova.eu</title>
-    <script defer src="../../redirect.js"></script>
-    <noscript><meta http-equiv="refresh" content="0;url=https://info.arsnova.eu/es/datenschutz/"></noscript>
-  </head>
-  <body>
-    <a href="https://info.arsnova.eu/es/datenschutz/">https://info.arsnova.eu/es/datenschutz/</a>
-  </body>
-</html>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf1f5" data-landing-theme-color="light"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1a1d" data-landing-theme-color="dark"><meta name="theme-color" content="#fbf1f5" media="not all" data-landing-theme-color="explicit"><script>
+      (function () {
+        var KEY = 'arsnova-info-color-scheme-v1';
+        var root = document.documentElement;
+        var metaLight = document.querySelector('meta[data-landing-theme-color="light"]');
+        var metaDark = document.querySelector('meta[data-landing-theme-color="dark"]');
+        var metaExplicit = document.querySelector('meta[data-landing-theme-color="explicit"]');
+        function resolve(preference) {
+          if (preference === 'light') return 'light';
+          if (preference === 'dark') return 'dark';
+          try {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          } catch (_e) {
+            return 'light';
+          }
+        }
+        function apply(preference) {
+          var mode = resolve(preference);
+          var color = mode === 'dark' ? '#1e1a1d' : '#fbf1f5';
+          root.classList.remove('light', 'dark');
+          if (preference === 'light' || preference === 'dark') root.classList.add(preference);
+          root.style.colorScheme = mode;
+          if (preference === 'system') {
+            if (metaLight) metaLight.setAttribute('media', '(prefers-color-scheme: light)');
+            if (metaDark) metaDark.setAttribute('media', '(prefers-color-scheme: dark)');
+            if (metaExplicit) metaExplicit.setAttribute('media', 'not all');
+          } else {
+            if (metaLight) metaLight.setAttribute('media', 'not all');
+            if (metaDark) metaDark.setAttribute('media', 'not all');
+            if (metaExplicit) {
+              metaExplicit.setAttribute('content', color);
+              metaExplicit.setAttribute('media', '');
+            }
+          }
+        }
+        var stored = null;
+        try {
+          stored = localStorage.getItem(KEY);
+        } catch (_e) {}
+        // Default Dark, analog zur App; gespeicherte Werte und ?theme= haben Vorrang.
+        var preference =
+          stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'dark';
+        // Cross-Origin-Übergabe von arsnova.eu (Issue #207): gültiges ?theme= hat Vorrang.
+        var transferred = null;
+        try {
+          var rawTheme = new URLSearchParams(window.location.search).get('theme');
+          if (rawTheme === 'light' || rawTheme === 'dark' || rawTheme === 'system') {
+            transferred = rawTheme;
+          }
+        } catch (_e) {}
+        if (transferred) {
+          preference = transferred;
+          try {
+            localStorage.setItem(KEY, transferred);
+          } catch (_e) {}
+        }
+        apply(preference);
+        root.setAttribute('data-landing-color-scheme', preference);
+        if (transferred) {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.delete('theme');
+            var cleanedSearch = url.searchParams.toString();
+            var next =
+              url.pathname + (cleanedSearch ? '?' + cleanedSearch : '') + url.hash;
+            history.replaceState(null, '', next);
+          } catch (_e) {}
+        }
+        window.__arsnovaLandingTheme = {
+          key: KEY,
+          get: function () {
+            return root.getAttribute('data-landing-color-scheme') || 'dark';
+          },
+          set: function (value) {
+            if (value !== 'light' && value !== 'dark' && value !== 'system') return;
+            try {
+              localStorage.setItem(KEY, value);
+            } catch (_e) {}
+            root.setAttribute('data-landing-color-scheme', value);
+            apply(value);
+            document.dispatchEvent(
+              new CustomEvent('arsnova-landing-theme-change', { detail: { preference: value } }),
+            );
+          },
+          apply: apply,
+        };
+      })();
+    </script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.7"><title>Política de privacidad · arsnova.click</title><meta name="description" content="Política de privacidad del sitio informativo https://info.arsnova.click: tratamiento de datos, alojamiento y tus derechos."><link rel="canonical" href="https://info.arsnova.click/es/datenschutz/"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:title" content="Política de privacidad · arsnova.click"><meta property="og:description" content="Política de privacidad del sitio informativo https://info.arsnova.click: tratamiento de datos, alojamiento y tus derechos."><meta property="og:url" content="https://info.arsnova.click/es/datenschutz/"><meta property="og:image" content="https://info.arsnova.click/og.png"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="arsnova.click"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Política de privacidad · arsnova.click"><meta name="twitter:description" content="Política de privacidad del sitio informativo https://info.arsnova.click: tratamiento de datos, alojamiento y tus derechos."><meta name="twitter:image" content="https://info.arsnova.click/og.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"arsnova.click – Información","url":"https://info.arsnova.click/es/","description":"Política de privacidad del sitio informativo https://info.arsnova.click: tratamiento de datos, alojamiento y tus derechos.","inLanguage":"es"},{"@type":"WebApplication","name":"arsnova.click","description":"Plataforma gratuita y de código abierto para cuestionarios, Q&A y sondeos rápidos en directo con análisis transparente de textos mediante IA. Descubre expresiones y temas comunes, consulta las aportaciones originales y utiliza la brújula de moderación. Crea y dirige desde el móvil, sin cuenta y en tus propios servidores si lo necesitas.","url":"https://arsnova.click/es/","inLanguage":"es","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":["Cuestionario en directo y votaciones","Seguridad en la respuesta para preguntas puntuables","Informe de resultados en PDF y puesta en común al terminar la sesión","Preguntas de estimación numérica con dos rondas y estadística","Muro de preguntas con moderación, votos a favor y en contra","Brújula de moderación con el siguiente paso a partir de señales en directo","Sala de espera, presentador, QR/código","Creación de todos los tipos de pregunta y control de la sesión desde el móvil","Control de la sesión desde un móvil o una tableta conectados","Respuesta única y múltiple, respuesta corta, texto libre, encuesta, valoración, estimación numérica, emparejamiento, ordenación y clasificación","Markdown y KaTeX","Fase de lectura y Peer Instruction","Nubes de palabras de Q&A y texto libre: palabras, expresiones y temas semánticos con aportaciones originales","Análisis transparente de textos con IA en tu propia infraestructura, con selección de palabras según la pregunta abierta","Ordenación por saldo de votos, apoyo claro y controversia","Modo equipo y ajustes previos","Clasificación, rachas y códigos de bonificación","Importación/exportación y sincronización Yjs","Importación de contenido generado con IA externa, validado con Zod","Interfaz en cinco idiomas","Cumple las WCAG 2.2, nivel AA","Ejecución Docker en tu infraestructura y registro de administración","Biblioteca de cuestionarios guardada localmente en el navegador y funcionamiento respetuoso con el RGPD"]}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.7k-6y8b5.css"></head><body class="min-h-screen overflow-x-hidden font-sans text-landing-fg antialiased"><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-landing-panel focus:bg-landing-surface focus:px-4 focus:py-2 focus:text-landing-fg focus:shadow-landing-1">Ir al contenido</a><header class="sticky top-0 z-50 border-b border-landing-outline-variant bg-landing-bg/95 backdrop-blur-sm" id="main-header"><nav class="mx-auto max-w-6xl px-3 py-3 sm:px-4 xl:px-6" aria-label="Navegación principal"><div class="flex items-center justify-between gap-2 xl:gap-4"><a href="/es/" class="inline-flex min-w-0 items-center gap-1.5 font-display text-lg font-bold tracking-tight text-landing-fg xl:gap-2 xl:text-xl"><img src="/favicon.svg" alt="" class="h-7 w-7 shrink-0" width="28" height="28"><span class="truncate" title="arsnova.click">arsnova.click</span></a><div class="hidden shrink-0 items-center gap-1.5 whitespace-nowrap lg:flex xl:gap-3 2xl:gap-5" data-main-nav="desktop"><a href="/es/#workflow" class="inline-flex min-h-6 items-center px-0.5 text-xs font-medium text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg xl:px-1 xl:text-sm">Cómo funciona</a><a href="/es/#features" class="inline-flex min-h-6 items-center px-0.5 text-xs font-medium text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg xl:px-1 xl:text-sm">Funciones</a><a href="/es/#accessibility" class="inline-flex min-h-6 items-center px-0.5 text-xs font-medium text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg xl:px-1 xl:text-sm">Accesibilidad</a><a href="/es/#trust" class="inline-flex min-h-6 items-center px-0.5 text-xs font-medium text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg xl:px-1 xl:text-sm">Confianza</a><a href="/es/#comparison" class="inline-flex min-h-6 items-center px-0.5 text-xs font-medium text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg xl:px-1 xl:text-sm">Comparativa</a><a href="/es/#faq" class="inline-flex min-h-6 items-center px-0.5 text-xs font-medium text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg xl:px-1 xl:text-sm">FAQ</a><a href="https://github.com/kqc-real/arsnova.eu" class="inline-flex min-h-6 items-center px-0.5 text-xs font-medium text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg xl:px-1 xl:text-sm" target="_blank" rel="noopener noreferrer">GitHub</a><div class="relative theme-switcher" data-theme-switcher><button type="button" id="theme-desktop-button" class="inline-flex h-11 min-h-11 w-11 items-center justify-center rounded-landing-panel text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:ring-2 focus-visible:ring-landing-focus focus-visible:ring-offset-4 focus-visible:ring-offset-landing-bg" aria-expanded="false" aria-controls="theme-desktop-menu" aria-label="Elegir la apariencia"><svg class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"></path></svg><span class="sr-only">Apariencia</span></button><div id="theme-desktop-menu" role="group" aria-label="Apariencia" class="absolute right-0 z-50 mt-2 hidden min-w-[14rem] rounded-landing-panel border border-landing-outline-variant bg-landing-surface py-1 shadow-landing-2" data-theme-menu><button type="button" data-theme-option="system" aria-pressed="false" class="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-medium text-landing-fg-body transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high">Configuración del sistema</button><button type="button" data-theme-option="light" aria-pressed="false" class="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-medium text-landing-fg-body transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high">Claro</button><button type="button" data-theme-option="dark" aria-pressed="false" class="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-medium text-landing-fg-body transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high">Oscuro</button></div></div><div class="relative language-switcher" data-language-switcher data-current-locale="es" data-base-url="/"><button type="button" id="lang-desktop-button" class="inline-flex min-h-11 items-center rounded-landing-panel font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:ring-2 focus-visible:ring-landing-focus focus-visible:ring-offset-4 focus-visible:ring-offset-landing-bg gap-1 px-1.5 py-1 text-xs xl:gap-1.5 xl:px-2 xl:text-sm" aria-expanded="false" aria-controls="lang-desktop-menu" aria-label="Elegir idioma"><svg class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-7.5 9h15"></path></svg><span>ES</span><svg class="h-4 w-4 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"></path></svg></button><ul id="lang-desktop-menu" aria-label="Idioma" class="absolute right-0 z-50 mt-2 hidden min-w-[11rem] rounded-landing-panel border border-landing-outline-variant bg-landing-surface py-1 shadow-landing-2" data-lang-menu><li><a href="/de/" lang="de" hreflang="de" data-locale-link="de" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">Deutsch</a></li><li><a href="/en/" lang="en" hreflang="en" data-locale-link="en" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">English</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-locale-link="fr" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">Français</a></li><li><a href="/it/" lang="it" hreflang="it" data-locale-link="it" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">Italiano</a></li><li><a href="/es/" lang="es" hreflang="es" data-locale-link="es" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high bg-landing-surface-container-high text-landing-fg" aria-current="true">Español</a></li></ul></div><a href="/es/#start" class="landing-btn-primary whitespace-nowrap shrink-0 px-2.5 py-1.5 text-xs xl:px-4 xl:py-2 xl:text-sm">Probar ahora</a></div><div class="flex shrink-0 items-center gap-0.5 lg:hidden"><div class="relative theme-switcher" data-theme-switcher><button type="button" id="theme-mobile-button" class="inline-flex h-11 min-h-11 w-11 items-center justify-center rounded-landing-panel text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:ring-2 focus-visible:ring-landing-focus focus-visible:ring-offset-4 focus-visible:ring-offset-landing-bg" aria-expanded="false" aria-controls="theme-mobile-menu" aria-label="Elegir la apariencia"><svg class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"></path></svg><span class="sr-only">Apariencia</span></button><div id="theme-mobile-menu" role="group" aria-label="Apariencia" class="absolute right-0 z-50 mt-2 hidden min-w-[14rem] rounded-landing-panel border border-landing-outline-variant bg-landing-surface py-1 shadow-landing-2" data-theme-menu><button type="button" data-theme-option="system" aria-pressed="false" class="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-medium text-landing-fg-body transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high">Configuración del sistema</button><button type="button" data-theme-option="light" aria-pressed="false" class="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-medium text-landing-fg-body transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high">Claro</button><button type="button" data-theme-option="dark" aria-pressed="false" class="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-medium text-landing-fg-body transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high">Oscuro</button></div></div><div class="relative language-switcher" data-language-switcher data-current-locale="es" data-base-url="/"><button type="button" id="lang-mobile-button" class="inline-flex min-h-11 items-center rounded-landing-panel font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:ring-2 focus-visible:ring-landing-focus focus-visible:ring-offset-4 focus-visible:ring-offset-landing-bg gap-2 px-2 py-1.5 text-sm" aria-expanded="false" aria-controls="lang-mobile-menu" aria-label="Elegir idioma"><svg class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-7.5 9h15"></path></svg><span class="hidden min-[400px]:inline">Español</span><svg class="h-4 w-4 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"></path></svg></button><ul id="lang-mobile-menu" aria-label="Idioma" class="absolute right-0 z-50 mt-2 hidden min-w-[11rem] rounded-landing-panel border border-landing-outline-variant bg-landing-surface py-1 shadow-landing-2" data-lang-menu><li><a href="/de/" lang="de" hreflang="de" data-locale-link="de" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">Deutsch</a></li><li><a href="/en/" lang="en" hreflang="en" data-locale-link="en" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">English</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-locale-link="fr" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">Français</a></li><li><a href="/it/" lang="it" hreflang="it" data-locale-link="it" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high text-landing-fg-body hover:bg-landing-surface-container-high hover:text-landing-fg">Italiano</a></li><li><a href="/es/" lang="es" hreflang="es" data-locale-link="es" class="block min-h-11 px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-focus focus-visible:bg-landing-surface-container-high bg-landing-surface-container-high text-landing-fg" aria-current="true">Español</a></li></ul></div><button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-landing-panel text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-landing-focus focus-visible:ring-offset-4 focus-visible:ring-offset-landing-bg" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú" id="nav-toggle" data-label-open="Abrir menú" data-label-close="Cerrar menú"><span class="sr-only">Menú</span><svg class="h-6 w-6 menu-icon-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg><svg class="h-6 w-6 hidden menu-icon-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button></div></div><ul id="nav-menu" class="hidden flex flex-col gap-1 border-t border-landing-outline-variant pt-4 lg:hidden" data-main-nav="mobile"><li><a href="/es/#workflow" class="block min-h-11 rounded-landing-panel px-3 py-2.5 text-sm font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg">Cómo funciona</a></li><li><a href="/es/#features" class="block min-h-11 rounded-landing-panel px-3 py-2.5 text-sm font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg">Funciones</a></li><li><a href="/es/#accessibility" class="block min-h-11 rounded-landing-panel px-3 py-2.5 text-sm font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg">Accesibilidad</a></li><li><a href="/es/#trust" class="block min-h-11 rounded-landing-panel px-3 py-2.5 text-sm font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg">Confianza</a></li><li><a href="/es/#comparison" class="block min-h-11 rounded-landing-panel px-3 py-2.5 text-sm font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg">Comparativa</a></li><li><a href="/es/#faq" class="block min-h-11 rounded-landing-panel px-3 py-2.5 text-sm font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg">FAQ</a></li><li><a href="https://github.com/kqc-real/arsnova.eu" class="block min-h-11 rounded-landing-panel px-3 py-2.5 text-sm font-medium text-landing-fg-muted transition duration-landing-fast hover:bg-landing-surface-container-high hover:text-landing-fg" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="/es/#start" class="landing-btn-primary mt-2 w-full min-h-11 px-3 py-2.5 text-sm">Probar ahora</a></li></ul></nav></header><script>
+      (function () {
+        var ALIASES = {
+          ablauf: 'workflow',
+          rangliste: 'leaderboard',
+          schaetzfrage: 'numeric-estimate',
+          selbsteinschaetzung: 'confidence',
+          fragenwand: 'qa-wall',
+          moderationskompass: 'moderation-compass',
+          barrierefreiheit: 'accessibility',
+          vertrauen: 'trust',
+          vergleich: 'comparison'
+        };
+
+        function canonicalizeHash(hash) {
+          if (!hash) return '';
+          var raw = hash.charAt(0) === '#' ? hash.slice(1) : hash;
+          if (!raw) return '';
+          return '#' + (ALIASES[raw] || raw);
+        }
+
+        function closeMobileNav() {
+          var navToggle = document.getElementById('nav-toggle');
+          var navMenu = document.getElementById('nav-menu');
+          var openIcon = document.querySelector('.menu-icon-open');
+          var closeIcon = document.querySelector('.menu-icon-close');
+          if (!navToggle || !navMenu || navMenu.classList.contains('hidden')) return;
+          navMenu.classList.add('hidden');
+          navToggle.setAttribute('aria-expanded', 'false');
+          var labelOpen = navToggle.getAttribute('data-label-open') || 'Open menu';
+          navToggle.setAttribute('aria-label', labelOpen);
+          if (openIcon && closeIcon) {
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+          }
+        }
+
+        function closeAllOverlays(except) {
+          document.querySelectorAll('[data-language-switcher]').forEach(function (root) {
+            if (except && except.contains && except.contains(root)) return;
+            if (except === root) return;
+            var button = root.querySelector('button');
+            var menu = root.querySelector('[data-lang-menu]');
+            if (!button || !menu) return;
+            menu.classList.add('hidden');
+            button.setAttribute('aria-expanded', 'false');
+          });
+          document.querySelectorAll('[data-theme-switcher]').forEach(function (root) {
+            if (except && except.contains && except.contains(root)) return;
+            if (except === root) return;
+            var button = root.querySelector('button[aria-controls]');
+            var menu = root.querySelector('[data-theme-menu]');
+            if (!button || !menu) return;
+            menu.classList.add('hidden');
+            button.setAttribute('aria-expanded', 'false');
+          });
+          if (!except) closeMobileNav();
+        }
+
+        document.querySelectorAll('[data-language-switcher]').forEach(function (root) {
+          var button = root.querySelector('button');
+          var menu = root.querySelector('[data-lang-menu]');
+          if (!button || !menu) return;
+          var baseUrl = root.getAttribute('data-base-url') || '/';
+          if (baseUrl.charAt(baseUrl.length - 1) !== '/') baseUrl += '/';
+          var links = menu.querySelectorAll('a[data-locale-link]');
+
+          function syncLocaleHrefs() {
+            var hash = canonicalizeHash(window.location.hash || '');
+            links.forEach(function (link) {
+              var code = link.getAttribute('data-locale-link');
+              if (!code) return;
+              link.setAttribute('href', baseUrl + code + '/' + hash);
+            });
+          }
+
+          function setOpen(open) {
+            if (open) {
+              closeAllOverlays(root);
+              closeMobileNav();
+            }
+            menu.classList.toggle('hidden', !open);
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+
+          syncLocaleHrefs();
+          window.addEventListener('hashchange', syncLocaleHrefs);
+
+          button.addEventListener('click', function (event) {
+            event.stopPropagation();
+            syncLocaleHrefs();
+            setOpen(menu.classList.contains('hidden'));
+          });
+
+          document.addEventListener('click', function (event) {
+            if (!root.contains(event.target)) setOpen(false);
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            var wasOpen = !menu.classList.contains('hidden');
+            setOpen(false);
+            if (wasOpen) button.focus();
+          });
+        });
+
+        function syncThemeOptions(root) {
+          var api = window.__arsnovaLandingTheme;
+          var current = api ? api.get() : 'dark';
+          root.querySelectorAll('[data-theme-option]').forEach(function (option) {
+            var active = option.getAttribute('data-theme-option') === current;
+            option.setAttribute('aria-pressed', active ? 'true' : 'false');
+            option.classList.toggle('bg-landing-surface-container-high', active);
+            option.classList.toggle('text-landing-fg', active);
+          });
+        }
+
+        document.querySelectorAll('[data-theme-switcher]').forEach(function (root) {
+          var button = root.querySelector('button[aria-controls]');
+          var menu = root.querySelector('[data-theme-menu]');
+          if (!button || !menu) return;
+
+          function setOpen(open) {
+            if (open) {
+              closeAllOverlays(root);
+              closeMobileNav();
+              syncThemeOptions(root);
+            }
+            menu.classList.toggle('hidden', !open);
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+
+          syncThemeOptions(root);
+
+          button.addEventListener('click', function (event) {
+            event.stopPropagation();
+            setOpen(menu.classList.contains('hidden'));
+          });
+
+          menu.querySelectorAll('[data-theme-option]').forEach(function (option) {
+            option.addEventListener('click', function (event) {
+              event.stopPropagation();
+              var value = option.getAttribute('data-theme-option');
+              if (window.__arsnovaLandingTheme) window.__arsnovaLandingTheme.set(value);
+              syncThemeOptions(root);
+              setOpen(false);
+              button.focus();
+            });
+          });
+
+          document.addEventListener('click', function (event) {
+            if (!root.contains(event.target)) setOpen(false);
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            var wasOpen = !menu.classList.contains('hidden');
+            setOpen(false);
+            if (wasOpen) button.focus();
+          });
+
+          document.addEventListener('arsnova-landing-theme-change', function () {
+            syncThemeOptions(root);
+          });
+        });
+
+        var media = window.matchMedia('(prefers-color-scheme: dark)');
+        function onSystemChange() {
+          var api = window.__arsnovaLandingTheme;
+          if (!api || api.get() !== 'system') return;
+          api.apply('system');
+        }
+        if (typeof media.addEventListener === 'function') {
+          media.addEventListener('change', onSystemChange);
+        } else if (typeof media.addListener === 'function') {
+          media.addListener(onSystemChange);
+        }
+
+        var toggle = document.getElementById('nav-toggle');
+        var menu = document.getElementById('nav-menu');
+        var openIcon = document.querySelector('.menu-icon-open');
+        var closeIcon = document.querySelector('.menu-icon-close');
+        if (!toggle || !menu) return;
+        var labelOpen = toggle.getAttribute('data-label-open') || 'Open menu';
+        var labelClose = toggle.getAttribute('data-label-close') || 'Close menu';
+        toggle.addEventListener('click', function () {
+          // Close theme/lang menus without forcing mobile nav closed (toggle handles that).
+          if (menu.classList.contains('hidden')) {
+            closeAllOverlays(toggle);
+          }
+          var open = menu.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+          toggle.setAttribute('aria-label', open ? labelOpen : labelClose);
+          if (openIcon && closeIcon) {
+            openIcon.classList.toggle('hidden', !open);
+            closeIcon.classList.toggle('hidden', open);
+          }
+        });
+        menu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            menu.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', labelOpen);
+            if (openIcon && closeIcon) {
+              openIcon.classList.remove('hidden');
+              closeIcon.classList.add('hidden');
+            }
+          });
+        });
+      })();
+    </script><main id="main-content"><article class="mx-auto max-w-3xl px-4 py-16 sm:px-6" lang="es"><h1 class="font-display text-3xl font-bold text-landing-fg">Política de privacidad</h1><p class="mt-2 text-landing-fg-muted">Información conforme a los artículos 13 y 14 del Reglamento general de protección de datos (RGPD)</p><section class="landing-card mt-6 p-5 text-landing-fg-body"><p class="landing-eyebrow">De un vistazo</p><ul class="mt-3 list-inside list-disc space-y-1 leading-7"><li>Esta política se refiere principalmente al sitio informativo https://info.arsnova.click.</li><li>El sitio informativo no utiliza cookies ni herramientas de análisis.</li><li>La aplicación para cuestionarios, votaciones y Q&amp;A en directo está disponible por separado en <a class="landing-link" href="https://arsnova.click">https://arsnova.click</a>. La aplicación y las instalaciones en otros servidores pueden estar sujetas a información de privacidad adicional o diferente.</li></ul></section><section class="mt-8 space-y-8 text-landing-fg-body"><div><h2 class="font-display text-lg font-semibold text-landing-fg">1. Responsable del tratamiento</h2><p class="mt-2">Prof. Dr.-Ing. habil. Klaus Quibeldey-Cirkel<br>Juri-Gagarin-Ring 152<br>99084 Erfurt<br>Alemania</p><p class="mt-2">Correo electrónico: <a href="mailto:mail@arsnova.eu" class="landing-link">mail@arsnova.eu</a></p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">2. Ámbito de aplicación</h2><p class="mt-2">Esta política de privacidad se aplica principalmente al sitio informativo estático <strong>https://info.arsnova.click</strong>. Explica el tratamiento de datos al visitar estas páginas, seguir enlaces externos y utilizar el sitio alojado.</p><p class="mt-2">La aplicación para cuestionarios, votaciones y Q&amp;A en directo en <a class="landing-link" href="https://arsnova.click">https://arsnova.click</a> y las instalaciones en otros servidores pueden estar sujetas a información de privacidad adicional o diferente. Su gestor o institución es responsable del tratamiento de datos correspondiente.</p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">3. Datos tratados durante la visita</h2><p class="mt-2">Al visitar este sitio, el proveedor de alojamiento puede tratar datos técnicos de acceso, como la dirección IP, la fecha y hora de la solicitud, la URL visitada, información del navegador y el volumen de datos transferidos. Este tratamiento es técnicamente necesario para servir el sitio y mantener su seguridad y estabilidad. La base jurídica es el artículo 6, apartado 1, letra f, del RGPD.</p><p class="mt-2">Este sitio estático <strong>no utiliza cookies</strong> ni herramientas de análisis. Al visitarlo no se tratan contenidos de cuestionarios, respuestas, datos de sesión ni datos de uso similares de la aplicación.</p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">4. Enlaces a servicios externos</h2><p class="mt-2">Este sitio enlaza a servicios externos, entre ellos GitHub y la aplicación arsnova.click. Al seguir estos enlaces, abandonas el sitio informativo. Se aplican entonces las políticas de privacidad y condiciones de uso de los proveedores o gestores correspondientes.</p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">5. Alojamiento del sitio informativo</h2><p class="mt-2">Este sitio informativo está alojado por <strong>GitHub, Inc. (GitHub Pages)</strong>. Los datos técnicos de acceso pueden tratarse en los servidores del proveedor. El proveedor tiene su sede en <strong>Estados Unidos</strong>, por lo que no se puede descartar una transferencia a un tercer país.</p><p class="mt-2">Para más información sobre el tratamiento de datos del proveedor de alojamiento, consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" class="landing-link" target="_blank" rel="noopener noreferrer">Declaración de privacidad de GitHub</a>.</p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">6. Tus derechos</h2><p class="mt-2">Tienes los siguientes derechos frente al responsable del tratamiento:</p><ul class="mt-2 list-inside list-disc space-y-1"><li><strong>Acceso</strong> (artículo 15 del RGPD) a tus datos personales tratados</li><li><strong>Rectificación</strong> (artículo 16 del RGPD) de datos inexactos</li><li><strong>Supresión</strong> (artículo 17 del RGPD) o <strong>limitación del tratamiento</strong> (artículo 18 del RGPD)</li><li><strong>Oposición</strong> (artículo 21 del RGPD) al tratamiento basado en el artículo 6, apartado 1, letra f, del RGPD</li><li><strong>Portabilidad de los datos</strong> (artículo 20 del RGPD), cuando proceda</li><li><strong>Retirada del consentimiento</strong> (artículo 7, apartado 3, del RGPD), con efecto para el futuro</li><li><strong>Reclamación</strong> ante una autoridad de control (artículo 77 del RGPD)</li></ul><p class="mt-2">Para consultas o para ejercer tus derechos, contacta con: <a href="mailto:mail@arsnova.eu" class="landing-link">mail@arsnova.eu</a>.</p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">7. ¿Es obligatorio facilitar datos?</h2><p class="mt-2">No necesitas facilitar activamente datos personales para visitar este sitio informativo. Sin embargo, servir el sitio requiere que el proveedor de alojamiento trate ciertos datos de conexión. Si nos contactas por correo electrónico, necesitamos tus datos de remitente.</p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">8. Sobre la aplicación arsnova.click</h2><p class="mt-2">La aplicación en <a class="landing-link" href="https://arsnova.click">https://arsnova.click</a> está diseñada para proteger la privacidad y da prioridad al almacenamiento local. Los datos tratados durante el uso, las sesiones en directo o el alojamiento en otros servidores dependen de quien gestiona la instalación. Consulta la política de privacidad de la aplicación que utilices.</p></div><div><h2 class="font-display text-lg font-semibold text-landing-fg">9. Cambios</h2><p class="mt-2">Podemos actualizar esta política de privacidad para reflejar cambios en la legislación o en el tratamiento efectivo de los datos. La versión vigente está disponible en esta página.</p></div></section></article></main><footer class="landing-footer border-t border-landing-outline-variant"><div class="mx-auto max-w-6xl px-4 py-8 sm:px-6"><div class="flex flex-col items-center justify-between gap-4 sm:flex-row"><p class="text-sm text-landing-fg-muted">© 2026 arsnova.click · Open Source · MIT</p><div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"><a href="/es/impressum/" class="inline-flex min-h-11 items-center px-1 text-sm text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg">Aviso legal</a><a href="/es/datenschutz/" class="inline-flex min-h-11 items-center px-1 text-sm text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg">Privacidad</a><a href="https://arsnova.click/es/legal/accessibility" class="inline-flex min-h-11 items-center px-1 text-sm text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg">Accesibilidad</a><a href="https://github.com/kqc-real/arsnova.eu" class="inline-flex min-h-11 items-center px-1 text-sm text-landing-fg-muted transition duration-landing-fast hover:text-landing-fg" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></div></footer></body></html>
